@@ -54,7 +54,6 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
       <span class="hero-guests-row">
         <a href="https://regby.nostr.box?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=guest-regby" data-goatcounter-click="guest-regby" target="_blank" rel="noopener" title="ReGBY"><img src="<?= e(asset('img/guests/regby-lockup.svg')) ?>" alt="ReGBY"></a>
         <a href="https://wesatoshis.com?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=guest-wesatoshis" data-goatcounter-click="guest-wesatoshis" target="_blank" rel="noopener" title="WeSatoshis"><img src="<?= e(asset('img/guests/wesatoshis-lockup.svg')) ?>" alt="WeSatoshis"></a>
-        <a href="https://zap.cooking?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=guest-zapcooking" data-goatcounter-click="guest-zapcooking" target="_blank" rel="noopener" title="Zap Cooking"><img src="<?= e(asset('img/guests/zapcooking-lockup.svg')) ?>" alt="Zap Cooking"></a>
         <a href="https://bitcoinwalk.org?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=guest-bitcoinwalk" data-goatcounter-click="guest-bitcoinwalk" target="_blank" rel="noopener" title="BitcoinWalk"><img src="<?= e(asset('img/guests/bitcoinwalk-lockup.png')) ?>" alt="BitcoinWalk"></a>
         <span class="guest-tba" title="Open dock: an open slot to show what you are building">Open dock</span>
       </span>
