@@ -127,6 +127,7 @@ function invite_html($g, $headline, $clocks, $gcal, $icsUrl, $url, $countdownUrl
     $lnkFt   = $tl('ft',    'https://www.freedomtech.co');
     $lnkBd   = $tl('bd',    'https://thebitcoindistrict.com');
     $lnkHt   = $tl('ht',    'https://hivetalk.org');
+    $lnkLn   = $tl('ln',    'https://lightning.news/');
     $lnkX    = $tl('x',     'https://x.com/bitcoinshipshow');
     $lnkYt   = $tl('yt',    'https://www.youtube.com/@BitcoinShipshow');
     $hr    = $heroHtml;
@@ -256,8 +257,8 @@ function invite_html($g, $headline, $clocks, $gcal, $icsUrl, $url, $countdownUrl
       <div style="color:#D9AE3C;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;font-family:Arial,Helvetica,sans-serif;margin-bottom:12px;">Brought to you by</div>
       <a href="{$lnkFt}" style="text-decoration:none;"><img src="https://bitcoinship.show/img/email/freedomtech.png" alt="Freedom Tech" width="180" height="auto" style="display:block;margin:0 auto;border:0;width:180px;height:auto;"></a>
       <div style="padding-top:14px;">
-        <a href="{$lnkBd}" style="text-decoration:none;"><img src="https://bitcoinship.show/img/email/bitcoin-district.png" alt="Bitcoin District" width="104" height="31" style="display:inline-block;border:0;vertical-align:middle;"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-        <a href="{$lnkHt}" style="text-decoration:none;"><img src="https://bitcoinship.show/img/email/hivetalk.png" alt="HiveTalk" width="104" height="32" style="display:inline-block;border:0;vertical-align:middle;"></a>
+        <a href="{$lnkHt}" style="text-decoration:none;"><img src="https://bitcoinship.show/img/email/hivetalk.png" alt="HiveTalk" width="107" height="26" style="display:inline-block;border:0;vertical-align:middle;margin:6px 12px;width:107px;height:26px;"></a>
+        <a href="{$lnkLn}" style="text-decoration:none;"><img src="https://bitcoinship.show/img/email/lightning-news.png" alt="Lightning News" width="173" height="24" style="display:inline-block;border:0;vertical-align:middle;margin:6px 12px;width:173px;height:24px;"></a>
       </div>
     </div>
 
@@ -343,7 +344,7 @@ function invite_send($cfg, $g, $slug, $email, $logNote = 'auto') {
         $textBody .= "+ Open dock: come and present what you are building, choose scrutiny over mutiny!\n";
     }
     $textBody .= "\n" . $g['event_note'] . "\n";
-    $textBody .= "\nBrought to you by: Freedom Tech (freedomtech.co), Bitcoin District (thebitcoindistrict.com), HiveTalk (hivetalk.org)\n";
+    $textBody .= "\nBrought to you by: Freedom Tech (freedomtech.co), HiveTalk (hivetalk.org), Lightning News (lightning.news)\n";
     if (!empty($g['test_note'])) { $textBody .= "\n(This is a test invite - mind replying with any feedback?)\n"; }
     $textBody .= "\n- The Bitcoin Shipshow crew\n";
 

@@ -9,7 +9,7 @@ WHAT IS IN HERE
                         one-ink black logo (boat over wordmark) for laser engraving,
                         stamps and print. Text is outlined; no white box, no greys.
   logos/                sponsor logos - Freedom Tech (main sponsor),
-                        Bitcoin District and HiveTalk (supporting).
+                        HiveTalk, Lightning News (supporting).
   guests/               E01 guest logos, use them only for E01 promotion.
   posters/              E01 poster set, 1200x630, plus the contact sheet.
   posters-selected/     the six reusable posters (no episode, no date, no guests):
@@ -17,7 +17,7 @@ WHAT IS IN HERE
                         b03 queueing up, b04 lanterns, b09 the lone boat.
                         Each says "First Tuesday of every month" and
                         "13:00 ET / 19:00 CET", and the strip reads
-                        "brought to you by" with the three sponsor logos.
+                        "brought to you by" with the sponsor logos.
                         contact-sheet-selected.jpg shows all six.
   og-card-1200x630.jpg  the link-preview card used on the site.
   fonts/                Pirata One (display face, SIL Open Font License).

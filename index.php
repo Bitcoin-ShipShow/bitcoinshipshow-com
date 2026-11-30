@@ -4,6 +4,8 @@ require __DIR__ . '/partials/boot.php';
 $PAGE_SLUG  = 'home';
 $PAGE_TITLE = "Bitcoin Shipshow — show us what you're building";
 $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what they're shipping in Bitcoin, Lightning and Nostr. Give your email, get the invite.";
+$PAGE_OG_IMAGE     = 'https://bitcoinship.show/img/og-shipshow-iceberg.jpg';
+$PAGE_OG_IMAGE_ALT = "Bitcoin Shipshow: the pirate crew climbs an iceberg from a big newspaper paper boat and plants a pirate flag on top. First Tuesday of every month, 13:00 ET / 19:00 CET. Brought to you by Freedom Tech, HiveTalk and Lightning News.";
 ?><!DOCTYPE html>
 <html lang="en" class="locked">
 <head>
@@ -46,9 +48,8 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
         <li class="cd-unit"><span class="cd-num" data-cd="s">--</span><span class="cd-lbl">sec</span></li>
       </ol>
       <p class="cd-when" data-cd="when">E03 · Tue 1 Dec · 13:00 ET · 19:00 CET</p>
+      <p class="cd-watch"><a href="https://www.youtube.com/watch?v=68ncVIXLtGc" data-goatcounter-click="e03-stream-link" target="_blank" rel="noopener">▶ Watch the E03 stream on YouTube</a></p>
     </div>
-    <!-- the E03 stream, dressed as a player (badge, red play button, control bar) so it reads as a video, not a poster -->
-    <a class="hero-thumb" href="https://www.youtube.com/watch?v=68ncVIXLtGc" data-goatcounter-click="e03-stream-thumb" target="_blank" rel="noopener" title="Watch Expedition 003 live on YouTube"><img src="<?= e(asset('img/episodes/e03-stream-thumb.jpg')) ?>" width="640" height="336" loading="lazy" alt="Bitcoin Shipshow Expedition 003 live stream on YouTube, Tue 1 Dec"><span class="yt-badge"><i class="yt-dot"></i>Live on YouTube</span><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3s-21.3 0-26.6 1.4c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span><span class="yt-bar" aria-hidden="true"><span class="yt-progress"><i></i></span><svg class="yt-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg><svg class="yt-ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z" fill="#fff"/></svg><span class="yt-live"><i></i>LIVE</span><svg class="yt-ico yt-fs" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="#fff"/></svg></span></a>
     <div class="hero-guests">
       <span class="hero-guests-cap">E03 guests</span>
       <span class="hero-guests-row">
@@ -58,14 +59,6 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
         <span class="guest-tba" title="Open dock: an open slot to show what you are building">Open dock</span>
       </span>
     </div>
-    <details class="whatis">
-      <summary>What is Bitcoin Shipshow?</summary>
-      <div class="whatis-body">
-        <p>A free monthly online Bitcoin meetup and live demo show. Builders show what they are actually shipping in Bitcoin, Lightning, Nostr and freedom tech: working demos, not pitches, and no price talk.</p>
-        <p>Kind of a group call, kind of a TV show. A few projects take the stage, plus the Open dock, a slot for anyone to show what they are building. About 90 minutes, streamed on YouTube and Nostr. The last half hour is off the record: nothing recorded, just the room.</p>
-        <p>First Tuesday of every month, 13:00 ET · 19:00 CET. <a href="/about/">More about the show →</a> · <a href="/bitcoin-whitepaper/">Bitcoin white paper: 18 years →</a></p>
-      </div>
-    </details>
     </div>
 
     <form class="signup" id="signup" data-signup method="POST" action="/gate/gate.php">
@@ -93,14 +86,25 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
 
   <!-- the ticker belongs to screen one and shows before any email is given.
        Each item appears once (Tomek 2026-10-26: no repeats); shipshow.js fills
-       the next-show date and sways the strip only when it is wider than the screen. -->
+       the next-show date. It never moves on its own: when wider than the screen it
+       slides sideways only as the page is scrolled (Tomek 2026-11-04). -->
   <div class="ticker" aria-hidden="true">
     <img class="ticker-logo" src="<?= e(asset('img/shipshow-boat.png')) ?>" alt="">
     <div class="ticker-track">
-    <span class="ticker-item ticker-next" data-cd="next">Next show: Tue 1 Dec · 13:00 ET · 19:00 CET</span><a class="ticker-item" href="https://www.youtube.com/@BitcoinShipshow" data-goatcounter-click="ticker-youtube" target="_blank" rel="noopener">Streamed on YouTube</a><a class="ticker-item" href="https://njump.me/npub1mtjn0yp705hvgszssf2ddjpzk3zzjzgvu58dwwpkxqud0hde6fxss7cwyw" data-goatcounter-click="ticker-nostr" target="_blank" rel="noopener">Streamed on Nostr</a><span class="ticker-item">Show us what you're building</span><a class="ticker-item" href="/bitcoin-whitepaper/" data-goatcounter-click="ticker-whitepaper">Bitcoin white paper: 18 years</a><span class="ticker-item">Off-record afterparty</span><span class="ticker-item">#bitcoinshipshow</span>
+    <span class="ticker-item ticker-next" data-cd="next">Next show: Tue 1 Dec · 13:00 ET · 19:00 CET</span><a class="ticker-item" href="https://www.youtube.com/watch?v=68ncVIXLtGc" data-goatcounter-click="ticker-youtube" target="_blank" rel="noopener">E03 stream on YouTube</a><a class="ticker-item" href="https://njump.me/npub1mtjn0yp705hvgszssf2ddjpzk3zzjzgvu58dwwpkxqud0hde6fxss7cwyw" data-goatcounter-click="ticker-nostr" target="_blank" rel="noopener">Streamed on Nostr</a><span class="ticker-item">Show us what you're building</span><a class="ticker-item" href="/bitcoin-whitepaper/" data-goatcounter-click="ticker-whitepaper">Bitcoin white paper: 18 years</a><span class="ticker-item">Off-record afterparty</span><span class="ticker-item">#bitcoinshipshow</span>
   </div></div>
 
     </section>
+
+<!-- ═══════════ 1b · what is the show — a thin full-width bar between the hero and the show.
+     Gated like everything below the hero (Tomek 2026-11-04). It carries the home page's
+     link to /about/, which stays in the HTML for crawlers while the bar is hidden. ═══════════ -->
+<section class="s s-whatis" id="whatis" data-locked aria-labelledby="whatis-h">
+  <div class="wrap">
+    <h2 class="whatis-h" id="whatis-h">What is Bitcoin Shipshow?</h2>
+    <p class="whatis-text">A free monthly online Bitcoin meetup and live demo show. Builders show what they are actually shipping in Bitcoin, Lightning, Nostr and freedom tech: working demos, not pitches, and no price talk. A few projects plus the Open dock, about 90 minutes on YouTube and Nostr, then half an hour off the record. First Tuesday of every month, 13:00 ET · 19:00 CET. <a href="/about/">More about the show →</a></p>
+  </div>
+</section>
 
 <!-- ═══════════ 2 · the show — unlocked once an email is given ═══════════ -->
 <section class="s s-show" id="show" data-locked>
@@ -128,8 +132,8 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
   </div>
 </section>
 
-<!-- ═══════════ 2b · patroned by — directly below the show ═══════════ -->
-<section class="s s-patrons" id="patrons" aria-label="Patroned by">
+<!-- ═══════════ 2b · brought to you by — directly below the show ═══════════ -->
+<section class="s s-patrons" id="patrons" aria-label="Brought to you by" data-locked>
   <div class="wrap">
     <style>
       .patrons-panel{
@@ -160,13 +164,13 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
     </style>
 
     <div class="patrons-panel">
-      <p class="patrons-cap">⚓ Patroned by</p>
+      <p class="patrons-cap">⚓ Brought to you by</p>
       <div class="patrons-row">
         <a class="patron patron-main" href="https://www.freedomtech.co?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-freedomtech" data-goatcounter-click="partner-freedomtech" target="_blank" rel="noopener"><img class="patron-img patron-img-main" src="<?= e(asset('img/freedomtech-logo.png')) ?>" alt="Freedom Tech - main sponsor"><span class="patron-tag">main sponsor</span></a>
       </div>
       <div class="patrons-row patrons-sub">
-        <a class="patron patron-sup" href="https://thebitcoindistrict.com?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-bitcoin-district" data-goatcounter-click="partner-bitcoin-district" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/bitcoin-district-logo.png')) ?>" alt="Bitcoin District"></a>
         <a class="patron patron-sup" href="https://hivetalk.org?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-hivetalk" data-goatcounter-click="partner-hivetalk" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/hivetalk-logo-dark.png')) ?>" alt="HiveTalk"></a>
+        <a class="patron patron-sup" href="https://lightning.news/?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-lightning-news" data-goatcounter-click="partner-lightning-news" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/lightning-news-logo.png')) ?>" alt="Lightning News"></a>
       </div>
     </div>
   </div>
@@ -232,15 +236,18 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
   <div class="wrap">
     <h2 class="h"><span class="h-mark">What it looks like</span></h2>
 
-    <p class="gallery-cap">Expedition replays — newest first.</p>
+    <p class="gallery-cap">Expeditions — newest first.</p>
 
     <ul class="gallery">
+      <li class="shot shot-ep shot-ep-wide"><a class="shot-link" href="https://www.youtube.com/watch?v=Lexgmk2FZUY" data-goatcounter-click="episode-e02-replay" target="_blank" rel="noopener"><span class="shot-media"><img class="shot-img" loading="lazy" src="<?= e(asset('img/episodes/e02-live-block-quiz.jpg')) ?>" alt="Bitcoin Shipshow E02 live: the Guess the Block Height quiz on the pirate game board, round 3 of 3, with the zap ticker below"><span class="shot-play" aria-hidden="true">▶</span></span><span class="shot-body"><span class="shot-kicker">Expedition 02 · Tue 3 Nov 2026</span><span class="shot-line">Three demos, a Bitcoin art corner and the Guess the Block Height quiz, with 10,000 sats for the winner.</span><span class="shot-guests"><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/antidote.png')) ?>" alt=""><span>Antidote</span></span><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/brainstorm.png')) ?>" alt=""><span>Brainstorm</span></span><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/lacrypta.png')) ?>" alt=""><span>La Crypta</span></span></span><span class="shot-line shot-note">⚓ The recording was disturbed by stormy oceans. It's better to attend the show live.</span><span class="shot-watch">Watch the full recording on YouTube →</span></span></a></li>
       <li class="shot shot-ep shot-ep-wide"><a class="shot-link" href="https://www.youtube.com/watch?v=wkG0b-86teM" data-goatcounter-click="episode-e01-replay" target="_blank" rel="noopener"><span class="shot-media"><img class="shot-img" loading="lazy" src="<?= e(asset('img/episodes/e01.jpg')) ?>" alt="Bitcoin Shipshow E01 poster — Pakstr, IndeeHub, Sidecar, Angor"><span class="shot-play" aria-hidden="true">▶</span></span><span class="shot-body"><span class="shot-kicker">Expedition 01 · Tue 6 Oct 2026</span><span class="shot-line">The first call: four guests, four demos, 90 minutes. The replay is up on YouTube.</span><span class="shot-guests"><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/pakstr.png')) ?>" alt=""><span>Pakstr</span></span><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/indeehub.png')) ?>" alt=""><span>IndeeHub</span></span><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/sidecar.svg')) ?>" alt=""><span>Sidecar</span></span><span class="shot-guest"><img class="shot-guest-img" loading="lazy" src="<?= e(asset('img/guests/angor.png')) ?>" alt=""><span>Angor</span></span></span><span class="shot-watch">Watch the replay on YouTube →</span></span></a></li>
     </ul>
 
     <p class="gallery-cap gallery-cap-2">Scenes from the show, and from the community calls it grew out of.</p>
 
     <ul class="gallery">
+      <li class="shot shot-color"><img class="shot-img" loading="lazy" src="<?= e(asset('img/episodes/e02-live-antidote.jpg')) ?>" alt="Bitcoin Shipshow E02 live: Antidote shows its Bitcoin start-up engine site, with the guests on camera in the corner"><span class="shot-cap">E02, live — Antidote on its Bitcoin start-up engine</span></li>
+      <li class="shot shot-color"><img class="shot-img" loading="lazy" src="<?= e(asset('img/episodes/e02-live-lacrypta.jpg')) ?>" alt="Bitcoin Shipshow E02 live: La Crypta walks through its community projects page, games built on Nostr and Lightning"><span class="shot-cap">E02, live — La Crypta’s community builds: games on Nostr and Lightning</span></li>
             <li class="shot shot-color"><img class="shot-img" loading="lazy" src="<?= e(asset('img/episodes/e01-live-zap-board.jpg')) ?>" alt="Bitcoin Shipshow E01 live: the Whose Zap Is It Anyway game board with a QR code, the guest strip and the zap chat on the sea backdrop"><span class="shot-cap">E01, live — the Zap Board game in full colour: scan, play, zap</span></li>
 <li class="shot"><img class="shot-img" loading="lazy" src="<?= e(asset('img/call-countdown.jpg')) ?>" alt="Pre-show countdown with live mempool blocks and guest lineup"><span class="shot-cap">pre-show countdown — guest lineup, live on-chain data</span></li>
       <li class="shot"><img class="shot-img" loading="lazy" src="<?= e(asset('img/call-demo-bitrefill.jpg')) ?>" alt="Live product demo with chat and full participant grid"><span class="shot-cap">live demo, chat + the whole room on camera</span></li>
@@ -260,7 +267,7 @@ $PAGE_DESC  = "Bitcoin Shipshow — a monthly live show where builders demo what
     <ol class="steps">
       <li class="step">
         <h3 class="step-title">Watch</h3>
-        <p class="step-body">The stream is public and published everywhere. Follow #bitcoinshipshow and tune in monthly on <a href="https://www.youtube.com/@BitcoinShipshow" target="_blank" rel="noopener" style="border-bottom:2px dashed var(--co-gold)">YouTube →</a></p>
+        <p class="step-body">The stream is public and published everywhere. Follow #bitcoinshipshow and tune in monthly on <a href="https://www.youtube.com/@BitcoinShipshow" target="_blank" rel="noopener" style="border-bottom:2px dashed var(--co-gold)">YouTube →</a> This month: <a href="https://www.youtube.com/watch?v=68ncVIXLtGc" data-goatcounter-click="step-e03-stream" target="_blank" rel="noopener" style="border-bottom:2px dashed var(--co-gold)">the E03 stream, Tue 1 Dec →</a></p>
       </li>
       <li class="step">
         <h3 class="step-title">Join the room</h3>

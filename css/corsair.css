@@ -138,7 +138,7 @@
    gallery, which is the episode archive. The dashed chip is the Open dock slot
    (an open spot for anyone to demo, not a hidden guest), at the lockups' height. */
 .design-corsair .guest-tba {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 9px;
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
   border: 2px dashed var(--co-gold); color: var(--co-gold);
   font-style: italic; font-size: 12px; letter-spacing: .12em;
 }
@@ -168,6 +168,9 @@
 }
 .design-corsair .cd-lbl { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
 .design-corsair .cd-when { margin-top: 12px; font-size: 14px; font-style: italic; }
+.design-corsair .cd-watch { margin-top: 8px; font-size: 14px; }
+.design-corsair .cd-watch a { color: var(--co-gold); text-decoration: none; border-bottom: 1px dashed var(--co-gold); }
+.design-corsair .cd-watch a:hover { border-bottom-style: solid; }
 .design-corsair .cd-live {
   display: inline-block; background: var(--co-blood); color: var(--co-parch);
   border: var(--co-rule); border-color: var(--co-gold); padding: 12px 22px 9px;
@@ -177,14 +180,36 @@
 .design-corsair .hero-guests-cap { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--co-gold); }
 /* the row carries lockups (mark + name), not 26px squares: wider, so it wraps
    rather than pushing the hero sideways on a phone */
-.design-corsair .hero-guests-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; row-gap: 12px; }
-.design-corsair .hero-guests img { height: 28px; width: auto; max-width: 42vw; object-fit: contain; opacity: .92; filter: drop-shadow(0 2px 0 rgba(0,0,0,.45)); transition: opacity .12s, transform .12s; }
+.design-corsair .hero-guests-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; row-gap: 10px; }
+.design-corsair .hero-guests img { height: 22px; width: auto; max-width: 42vw; object-fit: contain; opacity: .92; filter: drop-shadow(0 2px 0 rgba(0,0,0,.45)); transition: opacity .12s, transform .12s; }
 .design-corsair .hero-guests a:hover img { opacity: 1; transform: translateY(-2px); }
-/* the E02 stream thumbnail, directly under the guests: small, gold frame, hard shadow */
-.design-corsair .hero-thumb { display: block; margin-top: 14px; width: 260px; max-width: 100%; border: 3px solid var(--co-gold); box-shadow: 6px 6px 0 0 rgba(6, 23, 38, .7); line-height: 0; transition: transform .12s; }
+/* the stream thumbnail, directly under the guests, dressed as a player so it reads as a video
+   (Tomek 2026-10-26): "Live on YouTube" badge, YouTube's red play button, a control bar */
+.design-corsair .hero-thumb { position: relative; display: block; margin-top: 14px; width: 420px; max-width: 100%; border: 3px solid var(--co-gold); box-shadow: 6px 6px 0 0 rgba(6, 23, 38, .7); line-height: 0; transition: transform .12s; text-align: left; overflow: hidden; }
 .design-corsair .hero-thumb img { display: block; width: 100%; height: auto; }
 .design-corsair .hero-thumb:hover { transform: translateY(-2px); }
+.design-corsair .yt-badge { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 3px; background: rgba(0, 0, 0, .74); color: #fff; font: 600 11px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; border-radius: 3px; }
+.design-corsair .yt-dot, .design-corsair .yt-live i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f00; animation: yt-pulse 1.6s ease-in-out infinite; }
+@keyframes yt-pulse { 50% { opacity: .35; } }
+.design-corsair .yt-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); line-height: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55)); transition: transform .12s; }
+.design-corsair .yt-play path:first-child { fill-opacity: .9; transition: fill-opacity .12s; }
+.design-corsair .hero-thumb:hover .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+.design-corsair .hero-thumb:hover .yt-play path:first-child { fill-opacity: 1; }
+.design-corsair .yt-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 9px 10px 6px; background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, 0)); color: #fff; font: 500 11.5px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.design-corsair .yt-progress { position: absolute; left: 10px; right: 10px; top: 2px; height: 3px; background: rgba(255, 255, 255, .3); }
+.design-corsair .yt-progress i { display: block; height: 100%; width: 100%; background: #f00; }
+.design-corsair .yt-ico { width: 18px; height: 18px; flex: none; }
+.design-corsair .yt-live { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; letter-spacing: .04em; }
+.design-corsair .yt-when { opacity: .85; white-space: nowrap; }
+.design-corsair .yt-fs { margin-left: auto; }
 @media (min-width: 861px) { .design-corsair .hero-thumb { margin-left: auto; } }
+@media (min-width: 861px) and (max-width: 1199px) { .design-corsair .hero-thumb { width: 340px; } }
+@media (min-width: 861px) and (max-width: 1023px) { .design-corsair .hero-thumb { width: 280px; } }
+/* the bigger stream player covers the boat's old bottom-right corner, so on desktop the
+   boat sails just below the signup form, bottom-left, smaller (2026-10-26) */
+@media (min-width: 861px) {
+  .design-corsair .brand { right: auto; bottom: auto; left: 0; top: calc(100% + 10px); width: min(24vmin, 260px); }
+}
 
 /* ── signup: sign the articles ────────────────────────────────────────────── */
 .design-corsair .signup { margin-top: 32px; max-width: 620px; }
@@ -258,6 +283,23 @@
   text-decoration: none; color: var(--co-gold);
 }
 
+/* ═══════ 1b · what is the show — a thin full-width bar under the hero ═════
+   Tomek 2026-11-04: moved out of the hero toggle into its own strip between the
+   hero and the show. A strip, not a screen, like the patrons band. */
+.design-corsair .s-whatis {
+  min-height: auto; padding: 16px 26px;
+  background: var(--co-ink); color: var(--co-parch);
+  border-top: 4px solid var(--co-gold); border-bottom: 4px solid var(--co-gold);
+}
+.design-corsair .s-whatis .wrap { display: flex; align-items: baseline; gap: 10px 28px; flex-wrap: wrap; }
+.design-corsair .whatis-h {
+  flex: none; font-family: "Pirata One", serif; font-weight: 400;
+  font-size: 22px; line-height: 1.1; color: var(--co-gold); letter-spacing: .02em;
+}
+.design-corsair .whatis-text { flex: 1 1 520px; font-size: 14.5px; line-height: 1.5; }
+.design-corsair .whatis-text a { color: var(--co-gold); white-space: nowrap; }
+.design-corsair .whatis-text a:hover { color: var(--co-parch); }
+
 /* ═══════ 2 · the show — the ship's manifest, on parchment ═══════════════ */
 .design-corsair .s-show { background: var(--co-parch); background-image: var(--co-foxing); color: var(--co-ink); }
 
@@ -277,16 +319,24 @@
   background: var(--co-ink); color: var(--co-gold);
   border-top: 4px solid var(--co-gold);
   overflow: hidden; white-space: nowrap; padding: 8px 0 8px 74px;
-  font-family: "Pirata One", serif; font-size: 19px; letter-spacing: .03em;
+  font-family: "Pirata One", serif; font-size: 18px; letter-spacing: .03em;
 }
 .design-corsair .ticker-logo {
   position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
   height: 32px; width: auto; z-index: 2;
 }
-.design-corsair .ticker-track { display: inline-block; animation: co-scroll 60s linear infinite; }
-.design-corsair .ticker-item { margin: 0 18px; }
-.design-corsair .ticker-item::after { content: " ✦"; color: var(--co-blood); }
-@keyframes co-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* every item once, no looped copy (Tomek 2026-10-26). Fits: spread across the bar.
+   Wider than the screen: no autoplay (Tomek 2026-11-04). shipshow.js adds .is-scrolling
+   and translates the strip in step with the vertical page scroll, so it reaches its
+   last item at the bottom of the page and slides back on the way up. */
+.design-corsair .ticker-track { display: flex; justify-content: center; width: max-content; min-width: 100%; }
+.design-corsair .ticker-track.is-scrolling { justify-content: flex-start; transition: transform .35s ease-out; will-change: transform; }
+.design-corsair .ticker-item { margin: 0 11px; flex: none; }
+.design-corsair .ticker-item:not(:last-child)::after { content: "✦"; color: var(--co-blood); margin-left: 22px; }
+.design-corsair .ticker-next { color: var(--co-parch); }
+.design-corsair a.ticker-item { color: inherit; text-decoration: none; }
+.design-corsair a.ticker-item:hover { color: var(--co-parch); }
+@media (prefers-reduced-motion: reduce) { .design-corsair .ticker-track.is-scrolling { transition: none; } }
 
 .design-corsair .h { font-family: "Pirata One", serif; font-weight: 400; font-size: clamp(38px, 6.8vw, 74px); line-height: .96; margin-bottom: 28px; display: block; }
 .design-corsair .h-mark { display: inline-block; background: var(--co-blood); color: var(--co-parch); padding: 4px 18px; box-shadow: 10px 10px 0 0 var(--co-gold); }
@@ -496,6 +546,7 @@
 .design-corsair .shot-guests { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .design-corsair .shot-guest { display: inline-flex; align-items: center; gap: 8px; color: var(--co-parch); font-size: 13px; }
 .design-corsair .shot-guest-img { height: 26px; width: auto; max-width: 96px; object-fit: contain; }
+.design-corsair .shot-note { font-size: 13px; color: var(--co-gold); opacity: .9; }
 .design-corsair .shot-watch { color: var(--co-gold); font-weight: 700; font-size: 14px; }
 /* one column on a phone: poster above the notes, still small */
 @media (max-width: 760px) {
@@ -521,9 +572,9 @@
 /* E02: the guest strip now carries five items (Brainstorm added). Keep it from widening into the
    title on desktop (>=861px); on narrow desktop it wraps to two compact rows above the signup form. */
 @media (min-width: 861px) {
-  .design-corsair .hero-guests-row { gap: 14px; }
-  .design-corsair .hero-guests img { height: 26px; }
-  .design-corsair .guest-tba { height: 26px; }
+  .design-corsair .hero-guests-row { gap: 12px; }
+  .design-corsair .hero-guests img { height: 20px; }
+  .design-corsair .guest-tba { height: 20px; }
 }
 @media (min-width: 861px) and (max-width: 1199px) {
   .design-corsair .hero-guests { margin-top: 10px; gap: 6px; }
@@ -532,5 +583,5 @@
 @media (min-width: 861px) and (max-width: 1023px) {
   .design-corsair .hero-guests { margin-top: 2px; gap: 4px; padding: 4px 12px; }
   .design-corsair .hero-guests-row { row-gap: 6px; }
-  .design-corsair .hero-guests img, .design-corsair .guest-tba { height: 24px; }
+  .design-corsair .hero-guests img, .design-corsair .guest-tba { height: 18px; }
 }

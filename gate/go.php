@@ -29,6 +29,7 @@ if ($g) {
         'ft'    => 'https://www.freedomtech.co',
         'bd'    => 'https://thebitcoindistrict.com',
         'ht'    => 'https://hivetalk.org',
+        'ln'    => 'https://lightning.news/',
         'yt'    => 'https://www.youtube.com/@BitcoinShipshow',
         'yt-live' => !empty($g['stream_url']) ? $g['stream_url'] : 'https://www.youtube.com/@BitcoinShipshow',
         'x'     => 'https://x.com/bitcoinshipshow',

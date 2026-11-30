@@ -194,7 +194,7 @@ Live demos, not pitches. bitcoinship.show #bitcoinshipshow 🏴‍☠️
 
 ## E01 poster set 🎨
 
-Nine posters, 1200×630, house style — paper-cut art, type in Pirata One. Free for E01. Sponsor strip: Freedom Tech (main), Bitcoin District + HiveTalk (supported by).
+Nine posters, 1200×630, house style — paper-cut art, type in Pirata One. Free for E01. Sponsor strip: Freedom Tech (main), HiveTalk and Lightning News (supported by).
 
 ![E01 poster: paper boat under a paper moon](https://bitcoinship.show/assets/downloads/posters/poster-01.jpg)
 
@@ -370,17 +370,17 @@ Free to use when writing about the show and its episodes. Guest logos belong to 
 
 ### Supporting
 
-![Bitcoin District](https://bitcoinship.show/assets/downloads/logos/bitcoin-district-logo.png)
-
-**Bitcoin District**
-
-[⬇️ PNG](https://bitcoinship.show/assets/downloads/logos/bitcoin-district-logo.png)
-
 ![HiveTalk](https://bitcoinship.show/assets/downloads/logos/hivetalk-logo-dark.png)
 
 **HiveTalk**
 
 [⬇️ PNG](https://bitcoinship.show/assets/downloads/logos/hivetalk-logo-dark.png)
+
+![Lightning News](https://bitcoinship.show/assets/downloads/logos/lightning-news-logo.png)
+
+**Lightning News**
+
+[⬇️ PNG](https://bitcoinship.show/assets/downloads/logos/lightning-news-logo.png)
 
 ### E01 guests
 

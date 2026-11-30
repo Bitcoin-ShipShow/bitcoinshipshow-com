@@ -293,23 +293,23 @@ $crumbLd = [
   </div>
 </section>
 
-<!-- ═══════════ 3 · patroned by — directly under the show, as on the home page ═══════════ -->
-<section class="s s-patrons" id="partners" aria-label="Patroned by">
+<!-- ═══════════ 3 · brought to you by — directly under the show, as on the home page ═══════════ -->
+<section class="s s-patrons" id="partners" aria-label="Brought to you by">
   <div class="wrap">
-    <h2 class="h"><span class="h-mark">Patroned by</span></h2>
+    <h2 class="h"><span class="h-mark">Brought to you by</span></h2>
     <p class="prose">The show is independent and community-run — supported by a handful of aligned
       partners per season: companies, brands, YouTubers and creators who want to stand with the
       people building. Hosts curate every slot, and one demo slot every month is reserved for a
       project with no partner behind it.</p>
 
     <div class="patrons-panel">
-      <p class="patrons-cap">⚓ Patroned by</p>
+      <p class="patrons-cap">⚓ Brought to you by</p>
       <div class="patrons-row">
         <a class="patron patron-main" href="https://www.freedomtech.co?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-freedomtech" data-goatcounter-click="partner-freedomtech" target="_blank" rel="noopener"><img class="patron-img patron-img-main" src="<?= e(asset('img/freedomtech-logo.png')) ?>" alt="Freedom Tech - main sponsor"><span class="patron-tag">main sponsor</span></a>
       </div>
       <div class="patrons-row patrons-sub">
-        <a class="patron patron-sup" href="https://thebitcoindistrict.com?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-bitcoin-district" data-goatcounter-click="partner-bitcoin-district" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/bitcoin-district-logo.png')) ?>" alt="Bitcoin District"></a>
         <a class="patron patron-sup" href="https://hivetalk.org?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-hivetalk" data-goatcounter-click="partner-hivetalk" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/hivetalk-logo-dark.png')) ?>" alt="HiveTalk"></a>
+        <a class="patron patron-sup" href="https://lightning.news/?utm_source=bitcoinshipshow&amp;utm_medium=site&amp;utm_campaign=partner-lightning-news" data-goatcounter-click="partner-lightning-news" target="_blank" rel="noopener"><img class="patron-img" src="<?= e(asset('img/lightning-news-logo.png')) ?>" alt="Lightning News"></a>
       </div>
     </div>
 

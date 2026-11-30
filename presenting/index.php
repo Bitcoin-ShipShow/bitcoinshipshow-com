@@ -22,7 +22,6 @@ $NEXT = [
             ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2122369072327500114'],
             ['Nostr · Shipshow', 'https://njump.me/note1r7llft3ar6472n7k7s27v44hknv843e7xk2sunm7nymqud6vk5nq4raugy'],
             ['LinkedIn · Tomek', 'https://www.linkedin.com/feed/update/urn:li:share:7533018835403259904/'],
-            ['LinkedIn · Bitcoin District', 'https://www.linkedin.com/feed/update/urn:li:share:7530064412406272000/'],
             ['YouTube · stream', 'https://www.youtube.com/watch?v=68ncVIXLtGc'],
         ]],
         ['ReGBY', 'https://regby.nostr.box/', []],

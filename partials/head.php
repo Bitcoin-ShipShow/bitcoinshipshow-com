@@ -16,7 +16,7 @@
  */
 $PAGE_OG_URL       = 'https://bitcoinship.show' . ($PAGE_SLUG === 'home' ? '/' : '/' . $PAGE_SLUG . '/');
 $PAGE_OG_IMAGE     = $PAGE_OG_IMAGE ?? 'https://bitcoinship.show/img/og-shipshow-c01.jpg';
-$PAGE_OG_IMAGE_ALT = $PAGE_OG_IMAGE_ALT ?? 'Bitcoin Shipshow: a patchwork sailing ship in a wheat field. First Tuesday of every month, 13:00 ET / 19:00 Central European time. Patroned by Freedom Tech, Bitcoin District and HiveTalk.';
+$PAGE_OG_IMAGE_ALT = $PAGE_OG_IMAGE_ALT ?? 'Bitcoin Shipshow: a patchwork sailing ship in a wheat field. First Tuesday of every month, 13:00 ET / 19:00 Central European time. Brought to you by Freedom Tech, HiveTalk and Lightning News.';
 $PAGE_OG_IMAGE_TYPE   = $PAGE_OG_IMAGE_TYPE ?? 'image/jpeg';
 $PAGE_OG_IMAGE_WIDTH  = $PAGE_OG_IMAGE_WIDTH ?? '1200';
 $PAGE_OG_IMAGE_HEIGHT = $PAGE_OG_IMAGE_HEIGHT ?? '630';

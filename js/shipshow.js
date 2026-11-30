@@ -161,6 +161,14 @@
     if (elWhen) {
       elWhen.textContent = mine + ' your time · ' + east + ' · ' + euro + cadence;
     }
+    /* the footbar's next-show item: date as the US east coast sees it, ET + CET */
+    var elNext = cd('next');
+    if (elNext) {
+      var day = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'America/New_York', weekday: 'short', day: 'numeric', month: 'short'
+      }).format(when).replace(',', '');
+      elNext.textContent = 'Next show: ' + day + ' · ' + east + ' · ' + euro;
+    }
 
     var timer = setInterval(tick, 1000);
     tick();
@@ -175,6 +183,8 @@
       if (list) list.innerHTML = '<li class="cd-live">Live right now</li>';
       var lab = cd('label');
       if (lab) lab.textContent = 'Happening';
+      var nx = cd('next');
+      if (nx) nx.textContent = 'Live right now';
       return;
     }
     var s = Math.floor(left / 1000);
@@ -266,21 +276,49 @@
   }
 })();
 
-/* Footbar: no marquee loop - the items are spread once, and the whole bar
-   drifts slightly sideways as you scroll (scroll-coupled, subtle). */
+/* Footbar: every item once, no looped copy (Tomek 2026-10-26). It never moves on
+   its own (Tomek 2026-11-04): when the strip is wider than the bar, it slides
+   sideways in step with the vertical scroll, from its first item at the top of
+   the page to its last item at the bottom. While the page is locked, the hero's
+   own scroll (short screens) drives it. When it fits, it just sits centred. */
 (function () {
   var tk = document.querySelector('.ticker-track');
-  if (!tk) return;
-  var ticking = false;
-  function drift() {
-    ticking = false;
-    var y = window.scrollY || 0;
-    tk.style.transform = 'translateX(-' + (y * 0.06) + 'px)';
+  var bar = tk && tk.parentNode;
+  if (!tk || !bar) return;
+  var over = 0, queued = false;
+  var hero = document.querySelector('.s-hero');
+
+  function progress() {
+    var de = document.documentElement;
+    var max = Math.max(de.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    var y = window.pageYOffset || de.scrollTop || 0;
+    if (max > 1) return Math.min(1, Math.max(0, y / max));
+    if (hero && hero.scrollHeight - hero.clientHeight > 1) {
+      return Math.min(1, Math.max(0, hero.scrollTop / (hero.scrollHeight - hero.clientHeight)));
+    }
+    return 0;
   }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(drift); }
-  }, { passive: true });
-  drift();
+  function place() {
+    queued = false;
+    tk.style.transform = over > 0 ? 'translateX(' + (-over * progress()).toFixed(1) + 'px)' : '';
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(place); } }
+  function fit() {
+    tk.classList.remove('is-scrolling');
+    tk.style.transform = '';
+    var cs = getComputedStyle(bar);
+    var visible = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var o = tk.scrollWidth - visible;
+    over = o > 4 ? Math.ceil(o + 14) : 0;
+    if (over) tk.classList.add('is-scrolling');
+    place();
+  }
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  window.addEventListener('scroll', queue, { passive: true });
+  if (hero) hero.addEventListener('scroll', queue, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
 
 /* Gallery "eye": on hover the strip sweeps left and right on its own,

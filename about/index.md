@@ -55,8 +55,9 @@ project with no partner behind it.
 
 [![Freedom Tech - main sponsor](https://bitcoinship.show/img/freedomtech-logo.png?v=1791042828)main sponsor](https://www.freedomtech.co?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=partner-freedomtech)
 
-[![Bitcoin District](https://bitcoinship.show/img/bitcoin-district-logo.png?v=1791042829)](https://thebitcoindistrict.com?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=partner-bitcoin-district)
-[![HiveTalk](https://bitcoinship.show/img/hivetalk-logo-dark.png?v=1791042831)](https://hivetalk.org?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=partner-hivetalk)
+[![HiveTalk](https://bitcoinship.show/img/hivetalk-logo-dark.png)](https://hivetalk.org?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=partner-hivetalk)
+
+[![Lightning News](https://bitcoinship.show/img/lightning-news-logo.png)](https://lightning.news/?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=partner-lightning-news)
 
 Want your name on the show?
 
