@@ -16,14 +16,26 @@ $NEXT = [
     'date'   => 'Tuesday 1 December 2026',
     'times'  => '18:00 UTC · 13:00 ET · 19:00 CET',
     'stream' => 'https://www.youtube.com/watch?v=68ncVIXLtGc',
-    'show_x' => 'https://x.com/bitcoinshipshow/status/2122369072327500114',
-    'show_n' => 'https://njump.me/note1r7llft3ar6472n7k7s27v44hknv843e7xk2sunm7nymqud6vk5nq4raugy',
-    'ships'  => [
-        ['ReGBY', 'https://regby.nostr.box/', null, null],
-        ['WeSatoshis', 'https://wesatoshis.com', 'https://x.com/bitcoinshipshow/status/2118665268457001069',
-            'https://njump.me/note1qfm74gvy3cgw4kcevg0026kntf4hycxgqplfc7nrfcpvp866nxas0l8e9e'],
-        ['BitcoinWalk', 'https://bitcoinwalk.org', 'https://x.com/bitcoinshipshow/status/2127081372888002564',
-            'https://njump.me/note1erlckcfcnsqpp0y996vgx9fg6lqas6vgvjxxqqe6v9xd2pth78usdkn523'],
+    // Posts to share, per row: [name, site or null, [[label, url], ...]]. Empty list = "coming soon".
+    'posts'  => [
+        ['The whole show', null, [
+            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2122369072327500114'],
+            ['Nostr · Shipshow', 'https://njump.me/note1r7llft3ar6472n7k7s27v44hknv843e7xk2sunm7nymqud6vk5nq4raugy'],
+            ['LinkedIn · Tomek', 'https://www.linkedin.com/feed/update/urn:li:share:7533018835403259904/'],
+            ['LinkedIn · Bitcoin District', 'https://www.linkedin.com/feed/update/urn:li:share:7530064412406272000/'],
+            ['YouTube · stream', 'https://www.youtube.com/watch?v=68ncVIXLtGc'],
+        ]],
+        ['ReGBY', 'https://regby.nostr.box/', []],
+        ['WeSatoshis', 'https://wesatoshis.com', [
+            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2118665268457001069'],
+            ['X · Tomek', 'https://x.com/itsTomekK/status/2123420229162205216'],
+            ['Nostr · Shipshow', 'https://njump.me/note1qfm74gvy3cgw4kcevg0026kntf4hycxgqplfc7nrfcpvp866nxas0l8e9e'],
+            ['YouTube · post', 'https://www.youtube.com/post/UgkxaX-T36WUZ5-QEZom0MfFkv9dsaPb9xxC'],
+        ]],
+        ['BitcoinWalk', 'https://bitcoinwalk.org', [
+            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2127081372888002564'],
+            ['Nostr · Shipshow', 'https://njump.me/note1erlckcfcnsqpp0y996vgx9fg6lqas6vgvjxxqqe6v9xd2pth78usdkn523'],
+        ]],
     ],
 ];
 ?><!DOCTYPE html>
@@ -61,6 +73,8 @@ $NEXT = [
   .s-pres table { width: 100%; border-collapse: collapse; font-size: 17px; }
   .s-pres th, .s-pres td { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--co-parch-dk); vertical-align: top; }
   .s-pres th { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .s-pres ul.plinks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .s-pres table.posts td:first-child { width: 34%; }
   .s-pres p { font-size: 18px; line-height: 1.6; margin: 0 0 12px; }
   .design-corsair .s-pres a { color: var(--co-ink); border-bottom: 2px dashed var(--co-blood); text-decoration: none; }
   .design-corsair .s-pres a:hover { border-bottom-style: solid; }
@@ -96,30 +110,28 @@ $NEXT = [
         <dd><a href="<?= e($ROOM) ?>"><?= e(preg_replace('#^https://#', '', $ROOM)) ?></a></dd>
         <dt>Stream</dt>
         <dd><a href="<?= e($NEXT['stream']) ?>">YouTube live</a></dd>
-        <dt>Show post</dt>
-        <dd><a href="<?= e($NEXT['show_x']) ?>">on X</a> · <a href="<?= e($NEXT['show_n']) ?>">on Nostr</a></dd>
         <dt>Calendar</dt>
         <dd>Leave your email on <a href="/">bitcoinship.show</a> and the invite lands in your calendar.</dd>
       </dl>
     </div>
 
-    <h2>On deck</h2>
-    <table>
-      <thead><tr><th>Ship</th><th>Our posts about you</th></tr></thead>
+    <h2>Posts to share</h2>
+    <p>Repost, quote or share any of these on your socials. Thank you!</p>
+    <table class="posts">
+      <thead><tr><th>Ship</th><th>Posts</th></tr></thead>
       <tbody>
-<?php foreach ($NEXT['ships'] as [$name, $site, $px, $pn]): ?>
+<?php foreach ($NEXT['posts'] as [$name, $site, $links]): ?>
         <tr>
-          <td><a href="<?= e($site) ?>"><?= e($name) ?></a></td>
-          <td><?php if ($px): ?><a href="<?= e($px) ?>">X</a> · <a href="<?= e($pn) ?>">Nostr</a><?php else: ?>coming soon<?php endif; ?></td>
+          <td><?php if ($site): ?><a href="<?= e($site) ?>"><?= e($name) ?></a><?php else: ?><b><?= e($name) ?></b><?php endif; ?></td>
+          <td><?php if ($links): ?><ul class="plinks"><?php foreach ($links as [$label, $url]): ?><li><a href="<?= e($url) ?>"><?= e($label) ?></a></li><?php endforeach; ?></ul><?php else: ?>coming soon<?php endif; ?></td>
         </tr>
 <?php endforeach; ?>
-        <tr><td>Open dock</td><td>Anyone can show what they're building.</td></tr>
       </tbody>
     </table>
 
     <h2>How it works</h2>
     <ol class="rules">
-      <li><b>Share the show</b>Post our links on your socials: the posts about your project and the show post above. It helps a lot!</li>
+      <li><b>Share the show</b>Share the posts above on your socials: the ones about your project and the ones about the whole show. It helps a lot!</li>
       <li><b>Bring your crew</b>It's a community call, so invite your team and your users.</li>
       <li><b>90 minutes</b>You're free to leave anytime, but we'd love everyone to stay till the end.</li>
       <li><b>Come on time</b>Join the room at the start time. The link is in the box above.</li>
