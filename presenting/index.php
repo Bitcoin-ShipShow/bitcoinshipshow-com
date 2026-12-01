@@ -12,36 +12,14 @@ $PAGE_DESC  = 'Everything a project needs to present on Bitcoin Shipshow: date a
 
 $ROOM = 'https://honey.hivetalk.org/meet/shipshow';
 $NEXT = [
-    'name'   => 'Expedition 003',
-    'date'   => 'Tuesday 1 December 2026',
+    'name'   => 'Expedition 004',
+    'date'   => 'Tuesday 5 January 2027',
     'times'  => '18:00 UTC · 13:00 ET · 19:00 CET',
-    'stream' => 'https://www.youtube.com/watch?v=68ncVIXLtGc',
+    'stream' => '',   // YouTube link added here once the E004 broadcast exists
     // Posts to share, per row: [name, site or null, [[label, url], ...]]. Empty list = "coming soon".
+    // E003 rows are archived in _archive/2026-12-01-e03-to-past/presenting/index.php.
     'posts'  => [
-        ['The whole show', null, [
-            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2122369072327500114'],
-            ['Nostr · Shipshow', 'https://njump.me/note1r7llft3ar6472n7k7s27v44hknv843e7xk2sunm7nymqud6vk5nq4raugy'],
-            ['LinkedIn · Tomek', 'https://www.linkedin.com/feed/update/urn:li:share:7533018835403259904/'],
-            ['YouTube · stream', 'https://www.youtube.com/watch?v=68ncVIXLtGc'],
-            ['X · live in 1 hour', 'https://x.com/bitcoinshipshow/status/2127808698672357573'],
-            ['Nostr · live in 1 hour', 'https://njump.me/note1526jkpn9gtx3ng40yrkt3c2a43tffclmca5ylmeevq2cfhkn57pq4rql9h'],
-        ]],
-        ['ReGBY', 'https://regby.nostr.box/', [
-            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2127520450171273285'],
-            ['Nostr · Shipshow', 'https://njump.me/note1glp2kpt6q4ep92nfteletn4yucjkh9penmwjk5t9d8l9gx4ck6mqvuzacs'],
-        ]],
-        ['WeSatoshis', 'https://wesatoshis.com', [
-            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2118665268457001069'],
-            ['X · Tomek', 'https://x.com/itsTomekK/status/2123420229162205216'],
-            ['Nostr · Shipshow', 'https://njump.me/note1qfm74gvy3cgw4kcevg0026kntf4hycxgqplfc7nrfcpvp866nxas0l8e9e'],
-            ['YouTube · post', 'https://www.youtube.com/post/UgkxaX-T36WUZ5-QEZom0MfFkv9dsaPb9xxC'],
-            ['X · Shipshow, card features', 'https://x.com/bitcoinshipshow/status/2127359036261622006'],
-            ['Nostr · Shipshow, card features', 'https://njump.me/note1z25peyrjc54c70qszjngmgaw829hdde25wmgj88f8vu7e2wnrpgqawetvt'],
-        ]],
-        ['BitcoinWalk', 'https://bitcoinwalk.org', [
-            ['X · Shipshow', 'https://x.com/bitcoinshipshow/status/2127081372888002564'],
-            ['Nostr · Shipshow', 'https://njump.me/note1erlckcfcnsqpp0y996vgx9fg6lqas6vgvjxxqqe6v9xd2pth78usdkn523'],
-        ]],
+        ['The whole show', null, []],
     ],
 ];
 ?><!DOCTYPE html>
@@ -115,7 +93,7 @@ $NEXT = [
         <dt>Room</dt>
         <dd><a href="<?= e($ROOM) ?>"><?= e(preg_replace('#^https://#', '', $ROOM)) ?></a></dd>
         <dt>Stream</dt>
-        <dd><a href="<?= e($NEXT['stream']) ?>">YouTube live</a></dd>
+        <dd><?php if ($NEXT['stream']): ?><a href="<?= e($NEXT['stream']) ?>">YouTube live</a><?php else: ?>link posted here before the show<?php endif; ?></dd>
         <dt>Calendar</dt>
         <dd>Leave your email on <a href="/">bitcoinship.show</a> and the invite lands in your calendar.</dd>
       </dl>

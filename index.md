@@ -1,7 +1,7 @@
 # Bitcoin Shipshow — show us what you're building
 
 Source: https://bitcoinship.show/  
-Updated: 2026-11-03  
+Updated: 2026-12-01  
 
 > Bitcoin Shipshow — a monthly live show where builders demo what they're shipping in Bitcoin, Lightning and Nostr. Give your email, get the invite.
 
@@ -11,13 +11,13 @@ Monthly · Live · Pirates' Community Call
 
 # BitcoinShipshow
 
-[▶ Watch the E03 stream on YouTube](https://www.youtube.com/watch?v=68ncVIXLtGc "Expedition 003 stream, Tue 1 Dec, 13:00 ET / 19:00 CET") · join live: get invited at https://bitcoinship.show/#signup
+Next: E04 · Tue 5 Jan 2027 · 13:00 ET · 19:00 CET · join live: get invited at https://bitcoinship.show/#signup
 
-E03 guests
+[▶ Missed E03? Watch the replay on YouTube](https://www.youtube.com/watch?v=68ncVIXLtGc "Expedition 03 replay, Tue 1 Dec 2026")
 
-[![ReGBY](https://bitcoinship.show/img/guests/regby-lockup.svg?v=1793739259)](https://regby.nostr.box?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=guest-regby "ReGBY")
-[![WeSatoshis](https://bitcoinship.show/img/guests/wesatoshis-lockup.svg?v=1793739259)](https://wesatoshis.com?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=guest-wesatoshis "WeSatoshis")
-[![BitcoinWalk](https://bitcoinship.show/img/guests/bitcoinwalk-lockup.png?v=1793739259)](https://bitcoinwalk.org?utm_source=bitcoinshipshow&utm_medium=site&utm_campaign=guest-bitcoinwalk "BitcoinWalk")
+E04 guests
+
+Ships announced soon
 Open dock
 
 What is Bitcoin Shipshow?

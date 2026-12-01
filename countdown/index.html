@@ -126,14 +126,14 @@
     </div>
     <div class="label">Next Shipshow in</div>
     <div class="time" id="time-display">--:--</div>
-    <div class="episode-info" id="episode-info">E03 · First Tuesday monthly</div>
+    <div class="episode-info" id="episode-info">E04 · First Tuesday monthly</div>
   </div>
 
   <script>
     // Next episode: First Tuesday of every month, 10:00 America/Los_Angeles
-    // E03 = Dec 1, 2026 @ 10:00 PT (18:00 UTC)
-    const NEXT_SHOW_TIMESTAMP = 1796148000000;
-    const EPISODE_LABEL = "E03";
+    // E04 = Jan 5, 2027 @ 10:00 PT (18:00 UTC)
+    const NEXT_SHOW_TIMESTAMP = 1799172000000;
+    const EPISODE_LABEL = "E04";
 
     const timeDisplay = document.getElementById('time-display');
     const episodeInfo = document.getElementById('episode-info');
@@ -181,7 +181,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Allow dynamic override via URL params: ?epoch=1793728800000&ep=E03
+    // Allow dynamic override via URL params: ?epoch=1799172000000&ep=E04
     const params = new URLSearchParams(window.location.search);
     if (params.has('epoch')) {
       const epoch = parseInt(params.get('epoch'), 10);
