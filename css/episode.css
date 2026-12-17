@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   episode.css — the per-expedition pages (/episodes/eNNN/).
+   Loaded after base.css + corsair.css by partials/episode.php only.
+   These are reading pages, so the one-screen sections and the scroll snap of
+   the home page are switched off here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page-episode.design-corsair { scroll-snap-type: none; }
+.page-episode .s { min-height: 0; scroll-snap-align: none; display: block; padding: 64px 26px; }
+
+/* ── 1 · hero: the recording ─────────────────────────────────────────────── */
+.page-episode .s-ephero {
+  background:
+    linear-gradient(160deg, rgba(6, 23, 38, .86) 0 48%, rgba(6, 23, 38, .55) 48%),
+    url("../img/sea-water.jpg") center / cover no-repeat;
+  padding-top: 34px;
+}
+.page-episode .ep-crumbs { font-variant-numeric: lining-nums; font-size: 14px; letter-spacing: .06em; margin-bottom: 22px; color: var(--co-parch-dk); }
+.page-episode .ep-crumbs a { color: var(--co-gold); text-decoration: none; border-bottom: 1px dashed var(--co-gold); }
+/* lining figures: IM Fell's old-style 01 reads like 'oı' */
+.page-episode .eyebrow { font-variant-numeric: lining-nums; font-family: Georgia, serif; }
+.page-episode .ep-title {
+  font-family: "Pirata One", serif; font-weight: 400; color: var(--co-parch);
+  font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin-top: 18px; max-width: 22ch;
+  text-shadow: 4px 4px 0 var(--co-blood);
+}
+.page-episode .ep-lede { margin-top: 18px; font-size: clamp(17px, 2vw, 20px); line-height: 1.45; max-width: 68ch; }
+
+.page-episode .ep-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; margin-top: 34px; align-items: start;
+}
+.page-episode .ep-player {
+  position: relative; display: block; aspect-ratio: 16 / 9; background: #000; line-height: 0;
+  border: 4px solid var(--co-gold); box-shadow: 12px 12px 0 0 var(--co-blood); overflow: hidden;
+  text-decoration: none; color: var(--co-parch);
+}
+.page-episode .ep-poster { width: 100%; height: 100%; object-fit: cover; transition: filter .15s; }
+.page-episode .ep-player:hover .ep-poster { filter: brightness(.82); }
+.page-episode .ep-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.25);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .45)); transition: transform .12s;
+}
+.page-episode .ep-player:hover .ep-play { transform: translate(-50%, -50%) scale(1.4); }
+.page-episode .ep-play-note {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 14px; line-height: 1.3;
+  background: var(--co-sea); border-top: 2px solid var(--co-gold); font-size: 15px; letter-spacing: .04em;
+}
+.page-episode .ep-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.page-episode .ep-player.is-playing { cursor: default; }
+
+.page-episode .ep-chapters {
+  background: var(--co-parch); background-image: var(--co-foxing); color: var(--co-ink);
+  border: var(--co-rule); padding: 16px 18px 14px;
+}
+.page-episode .ep-chapters-cap {
+  font-family: "Pirata One", serif; font-size: 26px; line-height: 1; margin-bottom: 10px;
+}
+.page-episode .ep-chapters li + li { border-top: 1px dashed rgba(11, 31, 51, .35); }
+.page-episode .ep-chapters a { display: grid; grid-template-columns: 66px 1fr; align-items: baseline; padding: 7px 0; text-decoration: none; font-size: 15.5px; line-height: 1.3; }
+.page-episode .ep-chapters a:hover { color: var(--co-blood); }
+.page-episode .ep-t {
+  display: inline-block; width: 58px; font-variant-numeric: lining-nums tabular-nums; font-family: Georgia, serif;
+  background: var(--co-ink); color: var(--co-gold); padding: 1px 0; font-size: 13px; text-align: center;
+}
+
+/* ── 2 · the log: guest cards and screenshots sit inside the article ──────── */
+.page-episode .ep-logcols { display: grid; grid-template-columns: minmax(0, 780px) 250px; gap: 48px; align-items: start; }
+.page-episode .ep-toc { order: 2; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.page-episode .ep-toc-cap { font-family: "Pirata One", serif; font-size: 24px; line-height: 1; margin-bottom: 4px; }
+.page-episode .ep-toc a {
+  display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 10px; background: var(--co-ink); color: var(--co-parch);
+  text-decoration: none; font-size: 15.5px; border: 2px solid var(--co-ink); box-shadow: 4px 4px 0 0 var(--co-gold);
+}
+.page-episode .ep-toc a:hover { color: var(--co-gold); }
+.page-episode .ep-toc-ico { flex: none; width: 40px; text-align: center; color: var(--co-gold); line-height: 1; }
+.page-episode .ep-toc img { height: 22px; width: 40px; object-fit: contain; vertical-align: middle; }
+
+/* guest card: the project's mark large on ink, then an "at a glance" list */
+.page-episode .ep-card {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); margin: 8px 0 26px;
+  background: var(--co-ink); color: var(--co-parch); border: 3px solid var(--co-ink); box-shadow: 8px 8px 0 0 var(--co-gold);
+  font-size: 16px; line-height: 1.45;
+}
+.page-episode .ep-card-mark { display: flex; align-items: center; justify-content: center; padding: 18px; background: #06131f; border-right: 3px solid var(--co-gold); }
+.page-episode .ep-card-mark img { width: 112px; height: 112px; object-fit: contain; }
+.page-episode .ep-card-mark, .page-episode .ep-onboard-mark, .page-episode .ep-toc-ico img { border-radius: 0; }
+.page-episode .ep-card-body { padding: 16px 20px 16px; }
+.page-episode .ep-card-name { font-family: "Pirata One", serif; font-size: 34px; line-height: 1; color: var(--co-gold); }
+.page-episode .ep-article .ep-card .ep-card-who { margin-top: 4px; font-family: Georgia, serif; font-size: 14.5px; font-style: italic; color: var(--co-parch-dk); }
+.page-episode .ep-article .ep-card .ep-card-line { margin-top: 8px; font-size: 17px; }
+.page-episode .ep-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 20px; margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed rgba(217, 174, 60, .55); font-size: 15px; font-variant-numeric: lining-nums; }
+.page-episode .ep-facts dt { font-family: Georgia, serif; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--co-gold); padding-top: 2px; }
+.page-episode .ep-facts dd { margin: 0; }
+.page-episode .ep-article .ep-card .ep-card-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; font-size: 15px; font-variant-numeric: lining-nums; }
+.page-episode .ep-article .ep-card-links a { white-space: nowrap; padding: 7px 14px; color: var(--co-parch); border: 2px solid var(--co-gold); border-bottom-width: 2px; text-decoration: none; }
+.page-episode .ep-article .ep-card-links a:hover { background: var(--co-gold); color: var(--co-ink); }
+.page-episode .ep-article .ep-card-links .ep-card-play { background: var(--co-gold); color: var(--co-ink); }
+.page-episode .signup-input::placeholder { color: rgba(11, 31, 51, .62); opacity: 1; }
+
+/* hero: every project's mark, linking down to its section */
+.page-episode .ep-onboard { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; list-style: none; padding: 0; }
+.page-episode .ep-onboard a {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; text-decoration: none;
+  background: var(--co-ink); color: var(--co-parch); border: 2px solid var(--co-gold); box-shadow: 5px 5px 0 0 var(--co-blood);
+}
+.page-episode .ep-onboard a:hover { color: var(--co-gold); }
+.page-episode .ep-onboard-mark { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; }
+.page-episode .ep-onboard-mark img { width: 52px; height: 52px; object-fit: contain; }
+.page-episode .ep-onboard-name { font-family: "Pirata One", serif; font-size: 24px; line-height: 1; }
+
+/* write-up formatting: numbered steps, key points, cited quotes */
+.page-episode .ep-article .ep-steps { counter-reset: step; list-style: none; padding: 0; margin: 16px 0; }
+.page-episode .ep-article .ep-steps li { counter-increment: step; position: relative; padding: 2px 0 2px 50px; min-height: 34px; }
+.page-episode .ep-article .ep-steps li + li { margin-top: 12px; }
+.page-episode .ep-article .ep-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; line-height: 34px; text-align: center;
+  background: var(--co-ink); color: var(--co-gold); font-family: Georgia, serif; font-weight: 700; font-size: 17px; font-variant-numeric: lining-nums;
+}
+.page-episode .ep-article .ep-keys { list-style: none; padding: 14px 18px; margin: 16px 0; background: var(--co-parch); border: 2px solid var(--co-ink); }
+.page-episode .ep-article .ep-keys li { position: relative; padding-left: 22px; }
+.page-episode .ep-article .ep-keys li + li { margin-top: 8px; }
+.page-episode .ep-article .ep-keys li::before { content: "⚓"; position: absolute; left: 0; top: 4px; color: var(--co-blood); font-size: 14px; line-height: 1; }
+.page-episode .ep-article .ep-keys-cap { font-family: Georgia, serif; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.page-episode .ep-article blockquote p + p { margin-top: 8px; }
+.page-episode .ep-article blockquote cite { display: block; margin-top: 8px; font-style: normal; font-family: Georgia, serif; font-size: 14px; letter-spacing: .04em; }
+.page-episode .ep-article blockquote cite::before { content: "— "; }
+.page-episode .ep-article .ep-pull {
+  font-size: 23px; line-height: 1.4; padding: 20px 24px; font-style: normal;
+  background: var(--co-ink); color: var(--co-parch); border-left: 10px solid var(--co-gold); box-shadow: 8px 8px 0 0 var(--co-blood);
+}
+.page-episode .ep-article .ep-pull cite { color: var(--co-gold); }
+
+.page-episode .ep-shot { margin: 22px 0; }
+.page-episode .ep-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
+.page-episode .ep-shots .ep-shot { margin: 0; }
+.page-episode .ep-article .ep-shot-link {
+  position: relative; display: block; line-height: 0; border: 3px solid var(--co-ink); box-shadow: 6px 6px 0 0 var(--co-blood); background: #000;
+}
+.page-episode .ep-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+.page-episode .ep-shot-link:hover img { filter: brightness(.9); }
+.page-episode .ep-shot-t {
+  position: absolute; right: 8px; bottom: 8px; line-height: 1.2; background: var(--co-gold); color: var(--co-ink);
+  font-family: Georgia, serif; font-variant-numeric: lining-nums; font-size: 13px; padding: 3px 8px;
+}
+.page-episode .ep-shot figcaption { margin-top: 9px; font-size: 14.5px; line-height: 1.4; font-style: italic; }
+/* captures of the project's own site: parchment badge, gold shadow */
+.page-episode .ep-article .ep-shot-site .ep-shot-link { box-shadow: 6px 6px 0 0 var(--co-gold); }
+.page-episode .ep-shot-site .ep-shot-t { background: var(--co-parch); }
+
+/* ── 3 · the write-up ────────────────────────────────────────────────────── */
+.page-episode .s-log { background: var(--co-parch-dk); background-image: var(--co-foxing); color: var(--co-ink); border-top: 4px solid var(--co-ink); overflow: clip; /* not hidden: hidden breaks the sticky recap nav */ }
+.page-episode .s-log .h-mark { background: var(--co-blood); color: var(--co-parch); box-shadow: 10px 10px 0 0 var(--co-ink); }
+.page-episode .ep-article { max-width: 780px; font-size: 18px; line-height: 1.62; font-variant-numeric: lining-nums; }
+.page-episode .ep-article h3 {
+  font-family: "Pirata One", serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05;
+  margin: 54px 0 14px; padding-top: 18px; border-top: 3px solid var(--co-ink);
+}
+.page-episode .ep-article h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.page-episode .ep-article h4 { font-family: Georgia, serif; font-weight: 700; font-size: 19px; line-height: 1.3; margin: 26px 0 6px; }
+.page-episode .ep-article p + p { margin-top: 14px; }
+.page-episode .ep-article a { color: var(--co-ink); border-bottom: 2px dashed var(--co-blood); text-decoration: none; }
+.page-episode .ep-article blockquote {
+  margin: 18px 0; padding: 12px 18px; background: var(--co-parch); border-left: 6px solid var(--co-blood); font-style: italic;
+}
+.page-episode .ep-article .ep-at { font-style: normal; font-size: 14px; font-family: Georgia, serif; font-variant-numeric: lining-nums; background: var(--co-ink); color: var(--co-gold); padding: 1px 7px; border: 0; margin-left: 4px; white-space: nowrap; }
+.page-episode .ep-crew { margin-top: 34px; max-width: 70ch; font-size: 15px; font-style: italic; }
+
+/* ── 4 · links, sign-up, other expeditions ───────────────────────────────── */
+.page-episode .s-epnext { background: var(--co-sea-mid); }
+.page-episode .s-epnext .h-mark { background: var(--co-gold); color: var(--co-ink); box-shadow: 10px 10px 0 0 var(--co-parch); }
+.page-episode .ep-links { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.page-episode .ep-links a {
+  display: inline-block; padding: 7px 14px; border: 2px solid var(--co-gold); color: var(--co-parch); text-decoration: none; font-size: 15.5px;
+}
+.page-episode .ep-links a:hover { background: var(--co-gold); color: var(--co-ink); }
+.page-episode .ep-join { margin-top: 44px; max-width: 620px; }
+.page-episode .ep-join-head { font-size: 18px; margin-bottom: 16px; }
+.page-episode .ep-nav { display: flex; justify-content: space-between; gap: 18px; margin-top: 44px; flex-wrap: wrap; }
+.page-episode .ep-nav a { color: var(--co-gold); text-decoration: none; border-bottom: 2px dashed var(--co-gold); font-size: 17px; }
+.page-episode .ep-nav-next { margin-left: auto; }
+.page-episode .pagefoot a { color: var(--co-gold); }
+
+@media (max-width: 960px) {
+  .page-episode .ep-stage { grid-template-columns: 1fr; }
+}
+@media (max-width: 1100px) {
+  .page-episode .ep-logcols { display: block; }
+  .page-episode .ep-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 10px 12px; margin: -6px 0 30px; }
+  .page-episode .ep-toc-cap { display: none; }
+}
+@media (max-width: 560px) {
+  .page-episode .s { padding: 44px 18px; }
+  .page-episode .ep-article { font-size: 17px; }
+  .page-episode .ep-shots { grid-template-columns: 1fr; }
+  .page-episode .ep-card { grid-template-columns: 1fr; }
+  .page-episode .ep-card-mark { border-right: 0; border-bottom: 3px solid var(--co-gold); padding: 14px; }
+  .page-episode .ep-card-mark img { width: 84px; height: 84px; }
+  .page-episode .ep-facts { grid-template-columns: 1fr; gap: 2px 0; }
+  .page-episode .ep-facts dd + dt { margin-top: 6px; }
+  .page-episode .ep-onboard { gap: 10px; }
+  .page-episode .ep-onboard a { padding: 6px 12px 6px 6px; gap: 9px; }
+  .page-episode .ep-onboard-mark { width: 40px; height: 40px; }
+  .page-episode .ep-onboard-mark img { width: 34px; height: 34px; }
+  .page-episode .ep-onboard-name { font-size: 20px; }
+  .page-episode .ep-article .ep-pull { font-size: 19px; }
+  .page-episode .ep-play { transform: translate(-50%, -50%) scale(1); }
+  .page-episode .ep-play-note { font-size: 12.5px; }
+}

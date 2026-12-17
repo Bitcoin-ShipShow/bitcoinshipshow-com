@@ -28,6 +28,12 @@ Wallets, Lightning hubs, hardware signers, Nostr clients and relays, music and m
 - [Partner one-pager](https://bitcoinship.show/sponsors/): sponsorship, for partners only.
 - [The mini-game](https://bitcoinship.show/game/): a browser game using the show's art.
 
+## Episodes
+
+- [Expedition 01, 6 Oct 2026: Angor, Sidecar, Pakstr and IndeeHub](https://bitcoinship.show/episodes/e001/): replay, chapters, screenshots and a written recap of each demo (markdown copy: https://bitcoinship.show/episodes/e001/index.md).
+- [Expedition 02, 3 Nov 2026: Antidote, Brainstorm, La Crypta and Blockheight](https://bitcoinship.show/episodes/e002/): replay, chapters, screenshots and a written recap of each demo (markdown copy: https://bitcoinship.show/episodes/e002/index.md).
+- [Expedition 03, 1 Dec 2026: WeSatoshis, ReGBY and BitcoinWalk](https://bitcoinship.show/episodes/e003/): replay, chapters, screenshots and a written recap of each demo (markdown copy: https://bitcoinship.show/episodes/e003/index.md).
+
 ## Elsewhere
 
 - YouTube (episodes and clips): https://www.youtube.com/@BitcoinShipshow

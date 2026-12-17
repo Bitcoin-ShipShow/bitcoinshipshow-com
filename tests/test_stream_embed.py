@@ -26,7 +26,8 @@ class StreamEmbedTest(unittest.TestCase):
         self.assertNotIn("data-stream-link", self.source)
 
     def test_front_page_links_the_e01_replay_from_the_archive(self):
-        self.assertIn("https://www.youtube.com/watch?v=wkG0b-86teM", self.source)
+        # since 2026-12-01 the E01 card opens /episodes/e001/, which carries the replay
+        self.assertIn('href="/episodes/e001/"', self.source)
         self.assertIn("img/episodes/e01.jpg", self.source)
         self.assertIn('class="shot shot-ep shot-ep-wide"', self.source)
 

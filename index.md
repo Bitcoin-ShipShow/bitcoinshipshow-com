@@ -17,8 +17,7 @@ Next: E04 · Tue 5 Jan 2027 · 13:00 ET · 19:00 CET · join live: get invited a
 
 E04 guests
 
-Ships announced soon
-Open dock
+[Glimpse](https://www.glimpse.trading) · [bitcoin++](https://btcpp.dev) · [Alby](https://getalby.com) · Open dock
 
 What is Bitcoin Shipshow?
 

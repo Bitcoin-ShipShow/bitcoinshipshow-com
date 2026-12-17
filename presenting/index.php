@@ -15,11 +15,17 @@ $NEXT = [
     'name'   => 'Expedition 004',
     'date'   => 'Tuesday 5 January 2027',
     'times'  => '18:00 UTC · 13:00 ET · 19:00 CET',
-    'stream' => '',   // YouTube link added here once the E004 broadcast exists
+    'stream' => 'https://www.youtube.com/watch?v=JzguUowY9j4',
     // Posts to share, per row: [name, site or null, [[label, url], ...]]. Empty list = "coming soon".
     // E003 rows are archived in _archive/2026-12-01-e03-to-past/presenting/index.php.
     'posts'  => [
-        ['The whole show', null, []],
+        ['Glimpse', 'https://www.glimpse.trading/', []],
+        ['Alby', 'https://getalby.com/', []],
+        ['Zapstore', 'https://zapstore.dev/', []],
+        ['The whole show', null, [
+            ['YouTube · stream', 'https://www.youtube.com/watch?v=JzguUowY9j4'],
+            ['Satlantis · listing', 'https://www.satlantis.io/events/1003136'],
+        ]],
     ],
 ];
 ?><!DOCTYPE html>

@@ -176,6 +176,10 @@ function invite_html($g, $headline, $clocks, $gcal, $icsUrl, $url, $countdownUrl
             . '<td width="50%" valign="top" style="padding:10px 0 10px 8px;border-top:1px solid #14486F;">' . invite_featured_cell($feat[$i + 1], $esc) . '</td>' . "\n"
             . '</tr>' . "\n";
     }
+    if ($featHtml === '') {
+        // lineup not confirmed yet (e.g. right after an episode switch): say so instead of an empty box
+        $featHtml = '<tr><td colspan="2" valign="top" style="padding:10px 0;border-top:1px solid #14486F;font-size:15px;line-height:1.5;">Ships announced soon.</td></tr>' . "\n";
+    }
     $featHead = $ep !== '' ? 'Featured in expedition ' . $ep : 'Featured this expedition';
 
     // marketing description (event_note): blank line = paragraph, newline = <br>
@@ -341,6 +345,9 @@ function invite_send($cfg, $g, $slug, $email, $logNote = 'auto') {
         foreach ($g['featured'] as $f) {
             $textBody .= '- ' . $f['name'] . ' (' . $f['url'] . ') - ' . $f['blurb'] . "\n";
         }
+        $textBody .= "+ Open dock: come and present what you are building, choose scrutiny over mutiny!\n";
+    } else {
+        $textBody .= "\n" . ($episode !== '' ? 'FEATURED IN EXPEDITION ' . $episode : 'FEATURED') . ": ships announced soon.\n";
         $textBody .= "+ Open dock: come and present what you are building, choose scrutiny over mutiny!\n";
     }
     $textBody .= "\n" . $g['event_note'] . "\n";

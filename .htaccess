@@ -82,6 +82,7 @@ RedirectMatch 301 ^/whitepaper(/|/index\.html)?$ /bitcoin-whitepaper/
 #   bitcoinship.show/lp    -> LinkedIn posts
 #   bitcoinship.show/np    -> Nostr posts
 #   bitcoinship.show/tp    -> X (Twitter) posts
+#   bitcoinship.show/xp    -> X posts (same placement as /tp, shorter to say)
 #   bitcoinship.show/meetup -> meetup directory listings (the show as an ongoing
 #                              online meetup; use this in directory submissions)
 #
@@ -100,6 +101,7 @@ RedirectMatch 301 ^/whitepaper(/|/index\.html)?$ /bitcoin-whitepaper/
   RewriteRule ^lp/?$     /gate/go.php?l=home&s=linkedin-post&utm_source=linkedin&utm_medium=social&utm_campaign=linkedin-post&utm_content=post [L]
   RewriteRule ^np/?$     /gate/go.php?l=home&s=nostr-post&utm_source=nostr&utm_medium=social&utm_campaign=nostr-post&utm_content=post [L]
   RewriteRule ^tp/?$     /gate/go.php?l=home&s=x-post&utm_source=x&utm_medium=social&utm_campaign=x-post&utm_content=post [L]
+  RewriteRule ^xp/?$     /gate/go.php?l=home&s=x-post&utm_source=x&utm_medium=social&utm_campaign=x-post&utm_content=post [L]
   # The show as an ongoing online meetup: stable path for meetup directories and
   # community calendars, so visits and signups from those listings are attributed
   # to the meetup placement rather than to an episode.
