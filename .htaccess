@@ -26,6 +26,14 @@
   # the bare host, so 301 the www one to it. Sits before the short-link rules.
   RewriteCond %{HTTP_HOST} ^www\.bitcoinship\.show(:[0-9]+)?$ [NC]
   RewriteRule ^ https://bitcoinship.show%{REQUEST_URI} [R=301,L]
+
+  # Plain http on the bare host goes to https (Tomek, 2026-12-29). The registrar's
+  # forwarding for bitcoinshipshow.com lands on http://bitcoinship.show, so this also
+  # fixes that chain. Certificate renewal checks stay reachable over http.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^bitcoinship\.show(:[0-9]+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation)/
+  RewriteRule ^ https://bitcoinship.show%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 DirectoryIndex index.php index.html

@@ -19,10 +19,23 @@ $NEXT = [
     // Posts to share, per row: [name, site or null, [[label, url], ...]]. Empty list = "coming soon".
     // E003 rows are archived in _archive/2026-12-01-e03-to-past/presenting/index.php.
     'posts'  => [
-        ['Glimpse', 'https://www.glimpse.trading/', []],
-        ['Alby', 'https://getalby.com/', []],
-        ['Zapstore', 'https://zapstore.dev/', []],
+        ['Glimpse', 'https://www.glimpse.trading/', [
+            ['X · meet Glimpse', 'https://x.com/bitcoinshipshow/status/2135859044648927707'],
+            ['Nostr · meet Glimpse', 'https://njump.me/note15yqf0ehfa7gg3yl2z3fy7g93zf5hnq5f30ss783k76dghh55wapqqcley7'],
+        ]],
+        ['bitcoin++ with Nifty', 'https://btcpp.dev/', [
+            ['X · meet bitcoin++', 'https://x.com/bitcoinshipshow/status/2135858068227231818'],
+            ['Nostr · meet bitcoin++', 'https://njump.me/note1qv9fj4jh5p3ppuz0yrrapfellza52g09m064gafgmw9smtwaqe6q6qvq37'],
+        ]],
+        ['Alby', 'https://getalby.com/', [
+            ['X · Goldfish', 'https://x.com/bitcoinshipshow/status/2135857176895967282'],
+            ['X · TaskFuel', 'https://x.com/bitcoinshipshow/status/2135857548834292148'],
+            ['Nostr · meet Alby', 'https://njump.me/note19smt2xtd9cc36hzuwnuly0cvhg2lpkz77jzeedaalqatxw2spy7sd0gakm'],
+        ]],
         ['The whole show', null, [
+            ['X · Christmas post', 'https://x.com/bitcoinshipshow/status/2135856821189415267'],
+            ['Nostr · Christmas post', 'https://njump.me/note1vyaanr2t25t8k5k6uqt4x8433m4lh2y0agh7p0qc4rf73p7u6nls20ckxr'],
+            ['YouTube · Christmas post', 'https://www.youtube.com/post/Ugkx5N6UR9YN7AAfp8qHIjeCHZTRDRTTilz5'],
             ['YouTube · stream', 'https://www.youtube.com/watch?v=JzguUowY9j4'],
             ['Satlantis · listing', 'https://www.satlantis.io/events/1003136'],
         ]],
